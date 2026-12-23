@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5si13vagp4ho"]
+
+[ext_resource type="PackedScene" uid="uid://51q5bqxyi7uu" path="res://ecenas/cauldron.glb" id="1_gn4oi"]
+[ext_resource type="Script" uid="uid://nw5cq0w8fh4y" path="res://scripts/cauldron.gd" id="2_h4k33"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4k33"]
+size = Vector3(4.4217834, 5.8569946, 4.345581)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gn4oi"]
+top_radius = 1.8999023
+bottom_radius = 1.8999023
+height = 0.001
+
+[node name="Node3D" type="Node3D" unique_id=1794224881]
+
+[node name="cauldron-model" parent="." unique_id=1406695537 instance=ExtResource("1_gn4oi")]
+
+[node name="Cauldron" type="StaticBody3D" parent="cauldron-model" unique_id=304737329]
+script = ExtResource("2_h4k33")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cauldron-model/Cauldron" unique_id=2138320823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7561188, -0.8326721, -0.019226074)
+shape = SubResource("BoxShape3D_h4k33")
+
+[node name="Liquid" type="MeshInstance3D" parent="cauldron-model/Cauldron" unique_id=1551581074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7502177, 1.8308599, 0.020998836)
+mesh = SubResource("CylinderMesh_gn4oi")

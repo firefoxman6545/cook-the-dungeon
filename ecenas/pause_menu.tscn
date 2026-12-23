@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bl3oyusw5ub6d"]
+
+[ext_resource type="Script" uid="uid://iga8txndcviq" path="res://scripts/pause_menu.gd" id="1_xd6ag"]
+
+[node name="PauseMenu" type="Control" unique_id=325847057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xd6ag")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1071113177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.20784314)
+
+[node name="Continue" type="VBoxContainer" parent="." unique_id=1203965179]
+layout_mode = 0
+offset_left = 384.00003
+offset_top = 240.0
+offset_right = 495.00003
+offset_bottom = 280.0
+scale = Vector2(2.9935575, 3.3461864)
+
+[node name="Continue_button" type="Button" parent="Continue" unique_id=1210371165]
+layout_mode = 2
+text = "Continue"
+
+[node name="Settingss" type="VBoxContainer" parent="." unique_id=895766000]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 360.00003
+offset_right = 495.0
+offset_bottom = 400.00003
+scale = Vector2(2.9935575, 3.3461864)
+
+[node name="Settings_button" type="Button" parent="Settingss" unique_id=1366129012]
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="VBoxContainer" parent="." unique_id=90579021]
+layout_mode = 0
+offset_left = 384.00003
+offset_top = 480.0
+offset_right = 495.00003
+offset_bottom = 520.0
+scale = Vector2(2.9935575, 3.3461864)
+
+[node name="quit_button" type="Button" parent="Quit" unique_id=827340495]
+layout_mode = 2
+text = "Quit to menu"
+
+[connection signal="pressed" from="Continue/Continue_button" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="Settingss/Settings_button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Quit/quit_button" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dr06kvaprpq2l"]
+
+[ext_resource type="Script" uid="uid://bkolaniea5ptm" path="res://scripts/item_data.gd" id="1_blymk"]
+
+[resource]
+script = ExtResource("1_blymk")
+id = &"hongo_burbujeante"
+display_name = "Hongo burbujeante"
+type = 1
+color = Color(0.7607843, 0.5058824, 1, 1)
+metadata/_custom_type_script = "uid://bkolaniea5ptm"

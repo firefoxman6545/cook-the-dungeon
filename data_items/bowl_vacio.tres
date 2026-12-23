@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c6gheywy5at80"]
+
+[ext_resource type="Script" uid="uid://bkolaniea5ptm" path="res://scripts/item_data.gd" id="1_5y2q8"]
+
+[resource]
+script = ExtResource("1_5y2q8")
+id = &"roca_sal"
+display_name = "Roca de sal"
+color = Color(0.7607843, 1, 1, 1)
+metadata/_custom_type_script = "uid://bkolaniea5ptm"

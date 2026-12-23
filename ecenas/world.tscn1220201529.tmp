@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://ctu6uwn0hrlf"]
+
+[ext_resource type="PackedScene" uid="uid://dosr4p67mllrr" path="res://ecenas/player.tscn" id="2_fj7yv"]
+[ext_resource type="AudioStream" uid="uid://oy0fysyfb6e5" path="res://assets/generated/audio/turning_pages-degraded-castle-loops-medieval-lofi-390677.mp3" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://bl3oyusw5ub6d" path="res://ecenas/pause_menu.tscn" id="6_pause"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fj7yv"]
+size = Vector3(30.49228, 0.98376465, 19.330444)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tlwt5"]
+size = Vector3(30.717438, 12.5894165, 1.1039429)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqk2v"]
+size = Vector3(1, 12.5876465, 19.609314)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_036b0"]
+size = Vector3(23.380371, 4.3008423, 4.959717)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwbse"]
+size = Vector3(7.97171, 4.423828, 17.76004)
+
+[sub_resource type="GDScript" id="GDScript_tmrue"]
+script/source = "extends Light3D
+
+## Randomly varies a light's energy so it flickers like a flame.
+## Attach to any Light3D (Omni/Spot/Directional). The light's own light_energy
+## is used as the base value, so keep tuning it in the inspector as usual.
+
+## How much of the base energy the flicker adds or removes, as a fraction.
+@export_range(0.0, 1.0, 0.01) var flicker_amount: float = 0.35
+## How fast the flicker wanders. Higher is more frantic.
+@export_range(0.1, 20.0, 0.1) var flicker_speed: float = 2.0
+## Extra per-tick randomness on top of the smooth flicker, as a fraction.
+@export_range(0.0, 0.5, 0.01) var jitter_amount: float = 0.06
+## How many random changes per second.
+@export_range(1.0, 60.0, 1.0) var updates_per_second: float = 15.0
+
+var _base_energy: float = 1.0
+var _noise: FastNoiseLite
+var _noise_time: float = 0.0
+var _accum: float = 0.0
+
+
+func _ready() -> void:
+	_base_energy = light_energy
+	_noise = FastNoiseLite.new()
+	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise.frequency = 0.7
+	_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+	_noise.fractal_octaves = 3
+	_noise.seed = randi()
+
+
+func _process(delta: float) -> void:
+	var step: float = 1.0 / maxf(updates_per_second, 1.0)
+	_accum += delta
+	if _accum < step:
+		return
+	_accum -= step
+
+	# Smooth wander from noise, plus a little per-tick randomness on top.
+	_noise_time += step * flicker_speed
+	var offset: float = _noise.get_noise_1d(_noise_time) * flicker_amount
+	offset += randf_range(-jitter_amount, jitter_amount)
+	light_energy = maxf(_base_energy * (1.0 + offset), 0.0)
+"
+
+[sub_resource type="QuadMesh" id="QuadMesh_outmg"]
+
+[node name="World" type="Node3D" unique_id=1902459209]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=511840242]
+
+[node name="StaticBody\'s" type="Node3D" parent="Node3D" unique_id=185623432]
+transform = Transform3D(1.0004377, 0, 0, 0, 1.0004377, 0, 0, 0, 1.0004377, -0.5246668, 0, -0.90930176)
+
+[node name="Room" type="StaticBody3D" parent="Node3D/StaticBody\'s" unique_id=163916976]
+
+[node name="Floor" type="CollisionShape3D" parent="Node3D/StaticBody\'s/Room" unique_id=1346242175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2433014, -0.26885986, 0.73504615)
+shape = SubResource("BoxShape3D_fj7yv")
+
+[node name="Wall_Z" type="CollisionShape3D" parent="Node3D/StaticBody\'s/Room" unique_id=897527705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4168854, 5.7947083, 9.956723)
+shape = SubResource("BoxShape3D_tlwt5")
+
+[node name="Wall_-Z" type="CollisionShape3D" parent="Node3D/StaticBody\'s/Room" unique_id=833143651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4168854, 5.7947083, -8.722198)
+shape = SubResource("BoxShape3D_tlwt5")
+
+[node name="Wall_X" type="CollisionShape3D" parent="Node3D/StaticBody\'s/Room" unique_id=864698870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.369495, 5.637329, 0.60830665)
+shape = SubResource("BoxShape3D_aqk2v")
+
+[node name="Wall_-X" type="CollisionShape3D" parent="Node3D/StaticBody\'s/Room" unique_id=526926895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.734769, 5.637329, 0.60830665)
+shape = SubResource("BoxShape3D_aqk2v")
+
+[node name="table" type="StaticBody3D" parent="Node3D/StaticBody\'s" unique_id=794636891]
+
+[node name="Long_Table" type="CollisionShape3D" parent="Node3D/StaticBody\'s/table" unique_id=1532340024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66967773, 2.3856506, 7.1149464)
+shape = SubResource("BoxShape3D_036b0")
+
+[node name="Short_Table" type="CollisionShape3D" parent="Node3D/StaticBody\'s/table" unique_id=2123452533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.892007, 2.352539, 0.68943787)
+shape = SubResource("BoxShape3D_dwbse")
+
+[node name="Ligthts" type="Node3D" parent="Node3D" unique_id=723434760]
+transform = Transform3D(1.0004377, 0, 0, 0, 1.0004377, 0, 0, 0, 1.0004377, -0.5246668, 0, -0.90930176)
+
+[node name="Torch_-Z" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=54027763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.627788, 7.811267, -6.8494883)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Torch_Z" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=1929589913]
+transform = Transform3D(0.9995625, 0, 0, 0, 0.9995625, 0, 0, 0, 0.9995625, 11.588707, 7.811268, 7.5781264)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Torch_X" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=2073341598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.650523, 7.811267, -0.34599173)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Cauldron_fire" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=1120799563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.750476, 1.1976285, -4.8306932)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Cauldron_liquid" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=1563281885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.251485, 6.2729154, -5.125514)
+light_color = Color(0.19947127, 0.74169135, 0.825205, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="Lantern" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=1696082832]
+transform = Transform3D(0.9995625, 0, 0, 0, 0.9995625, 0, 0, 0, 0.9995625, -9.680354, 9.273345, 6.6180563)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Lantern2" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=849668253]
+transform = Transform3D(0.9995625, 0, 0, 0, 0.9995625, 0, 0, 0, 0.9995625, -7.3937473, 7.2332716, 12.543492)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Lantern3" type="OmniLight3D" parent="Node3D/Ligthts" unique_id=1196917503]
+transform = Transform3D(0.9995625, 0, 0, 0, 0.9995625, 0, 0, 0, 0.9995625, 0.7257609, 7.233272, 12.543492)
+light_color = Color(0.9882353, 0.3882353, 0, 1)
+light_energy = 3.0
+omni_range = 15.0
+script = SubResource("GDScript_tmrue")
+
+[node name="Particles" type="Node3D" parent="Node3D" unique_id=478417864]
+transform = Transform3D(1.0004377, 0, 0, 0, 1.0004377, 0, 0, 0, 1.0004377, -0.5246668, 0, -0.90930176)
+
+[node name="CPUParticles3D3" type="CPUParticles3D" parent="Node3D/Particles" unique_id=2104146181]
+transform = Transform3D(0.69275534, 0, -0.76659375, 0, 0.6028299, 0, 0.602203, 0, 0.88186526, 13.251485, 6.198095, -5.125514)
+lifetime = 0.9
+mesh = SubResource("QuadMesh_outmg")
+emission_shape = 1
+emission_sphere_radius = 1.5
+gravity = Vector3(0, 5, 0)
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+color = Color(0.9882353, 0.3882353, 0, 1)
+hue_variation_min = 0.1
+hue_variation_max = 0.1
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="Node3D/Particles" unique_id=371393629]
+transform = Transform3D(-4.3692264e-08, 0, -0.7048826, 0, 0.9995625, 0, 0.9995625, 0, -3.0811396e-08, 15.72027, 7.8112674, -0.30365443)
+amount = 7
+lifetime = 2.0
+mesh = SubResource("QuadMesh_outmg")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 5, 0)
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+color = Color(0.9882353, 0.3882353, 0, 1)
+hue_variation_min = 0.1
+hue_variation_max = 0.1
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Node3D/Particles" unique_id=1862035575]
+transform = Transform3D(-0.9995625, 0, -6.162279e-08, 0, 0.9995625, 0, 8.738453e-08, 0, -0.70488274, 11.76345, 7.8112683, 7.756225)
+amount = 7
+lifetime = 2.0
+mesh = SubResource("QuadMesh_outmg")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 5, 0)
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+color = Color(0.9882353, 0.3882353, 0, 1)
+hue_variation_min = 0.1
+hue_variation_max = 0.1
+
+[node name="CPUParticles3D4" type="CPUParticles3D" parent="Node3D/Particles" unique_id=1542048533]
+transform = Transform3D(0.9995625, 0, 0, 0, 0.9995625, 0, 0, 0, 0.8393892, 8.627788, 7.8112674, -6.98925)
+amount = 7
+lifetime = 2.0
+mesh = SubResource("QuadMesh_outmg")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 5, 0)
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+color = Color(0.9882353, 0.3882353, 0, 1)
+hue_variation_min = 0.1
+hue_variation_max = 0.1
+
+[node name="Sounds & effects" type="Node3D" parent="Node3D" unique_id=2078691607]
+transform = Transform3D(1.0004377, 0, 0, 0, 1.0004377, 0, 0, 0, 1.0004377, -0.5246668, 0, -0.90930176)
+
+[node name="Player" parent="." unique_id=1795623352 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(-3.9999995, 0, -3.4969108e-07, 0, 4, 0, 3.4969108e-07, 0, -3.9999995, -2.14817, 4.2558722, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1654836920]
+stream = ExtResource("4_aqk2v")
+autoplay = true
+
+[node name="PauseMenu" parent="." unique_id=325847058 instance=ExtResource("6_pause")]

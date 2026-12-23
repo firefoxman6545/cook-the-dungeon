@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c3b34vg1tntj3"]
+
+[ext_resource type="Script" uid="uid://dlvomrvm3wmmi" path="res://scripts/recipe_data.gd" id="1_7sw4g"]
+[ext_resource type="Resource" uid="uid://c6metpntfywd0" path="res://data_items/ramen_seda_luminicente.tres" id="1_frllv"]
+
+[resource]
+script = ExtResource("1_7sw4g")
+ingredients = Array[StringName]([&"roca_sal", &"fideos_seda", &"alga_luminosa"])
+result_dish = ExtResource("1_frllv")
+metadata/_custom_type_script = "uid://dlvomrvm3wmmi"
